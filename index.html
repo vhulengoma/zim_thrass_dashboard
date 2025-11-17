@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THRASS Programme Dashboard, Zimbabwe</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="libs/plotly.min.js"></script>
+    <script src="libs/papaparse.min.js"></script>
+  </head>
+  <body>
+    <h1>THRASS Programme Dashboard, Zimbabwe</h1>
+
+    <div class="dashboard-grid">
+      <!-- Row 1: Summary Cards -->
+      <div class="row-1">
+        <div class="card">
+          <h3>Gender Distribution (Teachers Trained)</h3>
+          <div id="genderCard" class="card-value">Loading...</div>
+        </div>
+        <div class="card">
+          <h3>Register Submission</h3>
+          <div id="registerCard" class="card-value">Loading...</div>
+        </div>
+        <div class="card">
+          <h3>Kobo Submission</h3>
+          <div id="koboCard" class="card-value">Loading...</div>
+        </div>
+        <div class="card">
+          <h3>Learners Reached</h3>
+          <div id="reachCard" class="card-value">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Row 2: Doughnut Charts -->
+      <div class="row-2">
+        <div class="card">
+          <h4>Register Submission Progress</h4>
+          <div id="registerDoughnut"></div>
+        </div>
+        <div class="card">
+          <h4>Kobo Submission Progress</h4>
+          <div id="koboDoughnut"></div>
+        </div>
+      </div>
+
+      <!-- Row 3: Static Tables -->
+      <div class="row-3">
+        <div class="card">
+          <h3>Age Distribution of Trained Teachers</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Age Group</th>
+                <th>Female</th>
+                <th>Male</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>20 → 30 years</td>
+                <td>710</td>
+                <td>76</td>
+              </tr>
+              <tr>
+                <td>31 → 40 years</td>
+                <td>3058</td>
+                <td>267</td>
+              </tr>
+              <tr>
+                <td>41 → 50 years</td>
+                <td>3065</td>
+                <td>298</td>
+              </tr>
+              <tr>
+                <td>50 → 60 years</td>
+                <td>1667</td>
+                <td>264</td>
+              </tr>
+              <tr>
+                <td>&gt; 60 years</td>
+                <td>234</td>
+                <td>39</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h4>Learner Reach by Level Taught</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Level Taught</th>
+                <th>Learners Reached</th>
+                <th>Percentage of Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ECD A</td>
+                <td>114,125</td>
+                <td>26.2%</td>
+              </tr>
+              <tr>
+                <td>ECD B</td>
+                <td>95,328</td>
+                <td>21.9%</td>
+              </tr>
+              <tr>
+                <td>Grade 1</td>
+                <td>109,875</td>
+                <td>25.3%</td>
+              </tr>
+              <tr>
+                <td>Grade 2</td>
+                <td>116,316</td>
+                <td>26.7%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h4>Learner Reach by School Location</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>School Location</th>
+                <th>Learners Reached</th>
+                <th>Percentage of Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rural</td>
+                <td>345,475</td>
+                <td>79.4%</td>
+              </tr>
+              <tr>
+                <td>Peri-urban</td>
+                <td>30,605</td>
+                <td>7.0%</td>
+              </tr>
+              <tr>
+                <td>Urban</td>
+                <td>41,265</td>
+                <td>9.5%</td>
+              </tr>
+              <tr>
+                <td>Farm</td>
+                <td>12,896</td>
+                <td>3.0%</td>
+              </tr>
+              <tr>
+                <td>Mine</td>
+                <td>3,267</td>
+                <td>0.8%</td>
+              </tr>
+              <tr>
+                <td>Not Specified</td>
+                <td>1,536</td>
+                <td>0.4%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+<!-- Row 4: New Analysis Charts -->
+<div class="row-4">
+  <div class="card">
+    <h4>Teacher Confidence Level</h4>
+    <div id="confidence-chart"></div>
+  </div>
+  <div class="card">
+    <h4>Frequency of THRASS Strategy Use</h4>
+    <div id="frequency-chart"></div>
+  </div>
+  <div class="card">
+    <h4>Most Common THRASS Strategy Used</h4>
+    <div id="strategy-chart"></div>
+  </div>
+</div>
+
+
+    <script src="script.js"></script>
+  </body>
+</html>
